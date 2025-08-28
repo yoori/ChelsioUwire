@@ -2094,7 +2094,11 @@ static void sge_rx_timer_cb(struct timer_list *t)
 				struct sge_eth_rxq *rxq;
 
 				rxq = container_of(fl, struct sge_eth_rxq, fl);
+#if LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 29)
 				if (napi_reschedule(&rxq->rspq.napi))
+#else
+				if (napi_schedule(&rxq->rspq.napi))
+#endif
 					fl->starving++;
 				else
 					set_bit(id, s->starving_fl);

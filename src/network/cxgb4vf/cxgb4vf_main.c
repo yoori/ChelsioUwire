@@ -3388,7 +3388,9 @@ static const struct net_device_ops cxgb4vf_netdev_ops	= {
 	.ndo_set_rx_mode	= cxgb4vf_set_rxmode,
 	.ndo_set_mac_address	= cxgb4vf_set_mac_addr,
 	.ndo_validate_addr	= eth_validate_addr,
+#if RHEL_RELEASE_CODE >= RHEL_RELEASE_VERSION(9,0)
 	.ndo_siocdevprivate	= cxgb4vf_siocdevprivate,
+#endif
 	.ndo_change_mtu		= cxgb4vf_change_mtu,
 #ifdef CONFIG_NET_POLL_CONTROLLER
 	.ndo_poll_controller	= cxgb4vf_poll_controller,
