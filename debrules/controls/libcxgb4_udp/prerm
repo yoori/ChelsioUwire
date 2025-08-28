@@ -1,0 +1,16 @@
+#!/bin/sh
+ 
+# Exit on error
+set -e
+
+arch=`uname -m`
+lib="/usr/lib/${arch}-linux-gnu"
+
+if [ -f  ${lib}/libcxgb4_udp.so ]; then 
+    unlink ${lib}/libcxgb4_udp.so;
+fi
+if [ -f ${lib}/libcxgb4_udp.so.1 ]; then
+    unlink ${lib}/libcxgb4_udp.so.1;
+fi
+
+exit 0

@@ -1,0 +1,16 @@
+#!/bin/sh
+ 
+# Exit on error
+set -e
+
+arch=`uname -m`
+lib="/usr/lib/${arch}-linux-gnu"
+
+if [ -f ${lib}/libcxgb4_sock_debug.so ]; then
+   unlink ${lib}/libcxgb4_sock_debug.so;
+fi;
+if [ -f ${lib}/libcxgb4_sock_debug.so.1 ]; then
+   unlink ${lib}/libcxgb4_sock_debug.so.1;
+fi;
+
+exit 0

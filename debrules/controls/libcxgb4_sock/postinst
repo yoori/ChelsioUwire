@@ -1,0 +1,14 @@
+#!/bin/sh
+ 
+# Exit on error
+set -e
+
+arch=`uname -m`
+lib="/usr/lib/${arch}-linux-gnu"
+
+ln -f -s ${lib}/libcxgb4_sock.so.1.0.0 ${lib}/libcxgb4_sock.so
+ln -f -s ${lib}/libcxgb4_sock.so.1.0.0 ${lib}/libcxgb4_sock.so.1
+
+/sbin/ldconfig
+
+exit 0
