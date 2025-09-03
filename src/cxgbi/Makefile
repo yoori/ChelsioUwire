@@ -32,9 +32,10 @@ topdir := $(shell cd $(srcdir)/.. && pwd)
 
 $(warning srcdir=$(srcdir), topdir=$(topdir).)
 
-ifneq ($(MAKECMDGOALS),clean)
-  include kernel_check.mk
+include $(TOP_SRCDIR)/make_helpers/kernel_check.mk
+include $(TOP_SRCDIR)/make_helpers/kernel_iscsi_check.mk
 
+ifneq ($(MAKECMDGOALS),clean)
   ifneq ($(MAKECMDGOALS),uninstall)
     include distro_check.mk
 

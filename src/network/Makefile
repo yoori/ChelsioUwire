@@ -474,7 +474,7 @@ else
 endif
 modulesymfile := $(notdir $(modulesymfile))
 kernelsymfile := $(notdir $(kernelsymfile))
-$(shell [ -f eval.mak ] && /bin/rm -f eval.mak)
+#$(shell [ -f eval.mak ] && /bin/rm -f eval.mak)
 
 ifneq ($(words $(modulesymfile)),1)
   $(warning The parsing of $(KSRC)/scripts/Makefile.modpost \

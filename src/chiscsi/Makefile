@@ -55,7 +55,7 @@ ifeq ($(filter uninstall,$(MAKECMDGOALS)),uninstall)
 endif
 
 ifeq ($(kernel_check),1)
-  include kernel_check.mk
+  include $(TOP_SRCDIR)/make_helpers/kernel_check.mk
 
   ifeq ($(distro_check),1)
     include distro_check.mk

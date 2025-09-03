@@ -2292,6 +2292,9 @@ export adapterConfigPath
          echo " SKIP_ALL                               - SKIP_ALL=1 - Selects SKIP_RPM, SKIP_INIT, SKIP_DEPS options" ; \
 	 echo; 
 
+TOP_SRCDIR = ${pwd}/src/
+export TOP_SRCDIR
+
 COMMON_INCLUDES = -I${pwd}/src/
 EXTRA_CFLAGS += $(COMMON_INCLUDES)
 export COMMON_INCLUDES

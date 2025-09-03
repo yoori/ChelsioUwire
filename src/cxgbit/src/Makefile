@@ -26,6 +26,8 @@ ifeq ($(shell $(grep) -c ' iscsit_cmd {' $(KINC)/target/iscsi/iscsi_target_core.
   FLAGS += -DCXGBIT_STRUCT_ISCSIT_CMD
 endif
 
+include $(TOP_SRCDIR)/make_helpers/kernel_check.mk
+
 ifneq ($(MAKECMDGOALS),clean)
   include $(drvdir)/t4_flags.mk
 endif

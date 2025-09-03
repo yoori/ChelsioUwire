@@ -179,6 +179,7 @@ cxgb4_cmd := $(CXGB4TOE_SRC)/cxgb4/.cxgb4_main.o.cmd
 else
 cxgb4_cmd := $(CXGB4TOE_SRC)/cxgb4/.cxgb4.mod.o.cmd
 endif
+
 ifneq ($(shell [ -e $(cxgb4_cmd) ] && echo 1), 1)
   $(warning cxgb4 kbuild cmd file not found, flags may not be guessed correctly)
 else

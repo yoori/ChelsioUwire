@@ -7,6 +7,7 @@ endif
 
 FLAGS += -DCHISCSI_T4_OFFLOAD_ENABLE
 
+include $(TOP_SRCDIR)/make_helpers/kernel_check.mk
 include $(drvdir)/t4_flags.mk
 cxgb4_inc := -I$(CXGB4TOE_SRC) -I$(CXGB4TOE_SRC)/include
 cxgb4_inc += -I$(CXGB4TOE_SRC)/include/linux
