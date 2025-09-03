@@ -88,6 +88,9 @@ ifeq ($(ARCH),ppc64le)
     MACHINE:=power8
 endif
 
+EXTRA_CFLAGS += -I$(shell pwd)/
+export EXTRA_CFLAGS
+
 TSTR=$(ARCHFL)-$(MACHINE)-$(EXECENV)-$(TOOLCHAIN)
 
 dpdkSrc = $(src)/DPDK

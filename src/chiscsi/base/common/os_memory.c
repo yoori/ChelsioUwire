@@ -30,10 +30,10 @@
 #include <linux/tty.h>
 #include <linux/backing-dev.h>
 #include <linux/vfs.h>
-#include <asm/uaccess.h>
 #include <linux/rcupdate.h>
 #include <asm/io.h>
 
+#include <chtcp_common/os_uaccess.h>
 #include <common/iscsi_common.h>
 #include <common/os_export.h>
 #include <kernel/linux_compat.h>

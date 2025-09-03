@@ -1,10 +1,11 @@
 #include <asm/system.h>
-#include <asm/uaccess.h>
 #include <linux/smp.h>
 #include <linux/smp_lock.h>
 #include <linux/spinlock.h>
 #include <linux/kthread.h>
 #include <linux/pci.h>
+
+#include <chtcp_common/os_uaccess.h>
 
 #include "iface.h"
 #include "storage_kthread.h"

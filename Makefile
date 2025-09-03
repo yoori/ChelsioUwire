@@ -917,6 +917,13 @@ ifneq ($(filter $(DISTRO),$(sw_kernels)), )
   KSRC = $(KOBJ)
 endif
 
+COMMON_FLAGS =
+KINC  = $(KSRC)/include
+ifneq ($(shell $(grep) -c 'vxlan_headroom' $(KINC)/net/vxlan.h),0)
+  COMMON_FLAGS += -DHAS_VXLANHEADROOM
+endif
+export COMMON_FLAGS
+
 export KDIR
 export KSRC
 export KOBJ
@@ -2284,6 +2291,10 @@ export adapterConfigPath
          echo " SKIP_DEPS                              - SKIP_DEPS=1 - Skip dependency check & installation from package" ; \
          echo " SKIP_ALL                               - SKIP_ALL=1 - Selects SKIP_RPM, SKIP_INIT, SKIP_DEPS options" ; \
 	 echo; 
+
+COMMON_INCLUDES = -I${pwd}/src/
+EXTRA_CFLAGS += $(COMMON_INCLUDES)
+export COMMON_INCLUDES
 
 .PHONY: all	
 all: $(MAKECMDGOALS)

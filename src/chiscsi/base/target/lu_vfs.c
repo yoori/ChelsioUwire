@@ -5,7 +5,7 @@
 
 #include <linux/version.h>
 #include <linux/kernel.h>
-#include <asm/uaccess.h>
+
 #include <linux/slab.h>
 #include <linux/mm.h>
 #include <linux/fs.h>
@@ -14,6 +14,8 @@
 #include <common/iscsi_common.h>
 #include <common/iscsi_target_device.h>
 #include <common/os_export.h>
+#include <chtcp_common/os_uaccess.h>
+#include <chtcp_common/os_iov.h>
 
 #define VFS_TYPE	"FILE"
 
@@ -153,7 +155,7 @@ static int vfs_scmd_execute(chiscsi_scsi_command *sc)
 	mm_segment_t fs;
 	int i, rv = 0;
 	int flush = 0;
-	struct iovec *iov;
+	os_iov *iov;
 	int is_write = (sc->sc_flag & SC_FLAG_WRITE) ? 1 : 0;
 
 	if (!lu || !lu->priv_data) {
@@ -197,7 +199,7 @@ static int vfs_scmd_execute(chiscsi_scsi_command *sc)
 	}
 	os_unlock_irq(sc->sc_lock);
 
-	iov = kmalloc(sizeof(struct iovec)*sgcnt, GFP_KERNEL);
+	iov = kmalloc(sizeof(os_iov)*sgcnt, GFP_KERNEL);
 	if (!iov) {
 		os_log_info("%s: sc 0x%p, itt 0x%x, f 0x%x, oom.\n",
 			__func__, sc, sc->sc_itt, sc->sc_flag);
@@ -212,16 +214,12 @@ static int vfs_scmd_execute(chiscsi_scsi_command *sc)
 
 	fs = get_fs();
 	set_fs(get_ds());
+
 	if (is_write)
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(4,8,0) || defined(SLES_RELEASE_12_3))
-		rv = vfs_writev(fhndl, &iov[0], sgcnt, &pos, 0);
+		rv = os_vfs_writev(fhndl, &iov[0], sgcnt, &pos, 0);
 	else
-		rv = vfs_readv(fhndl, &iov[0], sgcnt, &pos, 0);
-#else
-		rv = vfs_writev(fhndl, &iov[0], sgcnt, &pos);
-	else
-		rv = vfs_readv(fhndl, &iov[0], sgcnt, &pos);
-#endif
+		rv = os_vfs_readv(fhndl, &iov[0], sgcnt, &pos, 0);
+
 	set_fs(fs);
 
 	kfree(iov);

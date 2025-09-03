@@ -29,6 +29,8 @@
 #include <net/ip6_checksum.h>
 #endif
 
+#include <chtcp_common/os_vxlan.h>
+
 #ifndef NIPQUAD
 #define NIPQUAD(addr) \
 	((unsigned char *)&addr)[0], \
@@ -66,25 +68,6 @@
 #else
 #define wc_flush() do {} while(0)
 #define writel_wc(__v, __a) writel(__v, __a)
-#endif
-
-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 2, 0) && \
-     LINUX_VERSION_CODE < KERNEL_VERSION(6, 4, 8)) || \
-     LINUX_VERSION_CODE < KERNEL_VERSION(6, 1, 43)
-#if IS_ENABLED(CONFIG_VXLAN)
-/* Taken from:
- * 94d166c5318c ("vxlan: calculate correct header length for GPE")
- */
-static inline int vxlan_headroom(u32 flags)
-{
-	/* VXLAN:     IP4/6 header + UDP + VXLAN + Ethernet header */
-	/* VXLAN-GPE: IP4/6 header + UDP + VXLAN */
-	return (flags & VXLAN_F_IPV6 ? sizeof(struct ipv6hdr) :
-				       sizeof(struct iphdr)) +
-	       sizeof(struct udphdr) + sizeof(struct vxlanhdr) +
-	       (flags & VXLAN_F_GPE ? 0 : ETH_HLEN);
-}
-#endif /* IS_ENABLED(CONFIG_VXLAN) */
 #endif
 
 #endif  /* !__CXGB4_COMPAT_H */

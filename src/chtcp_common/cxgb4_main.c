@@ -33,7 +33,6 @@
 #include <net/neighbour.h>
 #include <net/netevent.h>
 #include <net/addrconf.h>
-#include <asm/uaccess.h>
 #include <linux/dma-mapping.h>
 #include <linux/mii.h>
 #include <linux/proc_fs.h>
@@ -43,6 +42,8 @@
 #include <net/inet6_hashtables.h>
 #include <linux/crash_dump.h>
 #include <net/udp_tunnel.h>
+
+#include <chtcp_common/os_uaccess.h>
 
 #include "common.h"
 #include "cxgbtool.h"

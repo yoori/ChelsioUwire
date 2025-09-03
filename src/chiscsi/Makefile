@@ -1,7 +1,7 @@
 # Makefile for Chelsio iSCSI Target T3/T4 Offload driver.
 # Copyright (c) 2004-2012 Chelsio Communications, Inc.
 SHELL = /bin/bash
- 
+
 #
 # kernel parameters:
 # - KDIR/KSRC/KOBJ=, optional
@@ -96,6 +96,8 @@ MAKEOVERRIDES := $(filter-out ARCH=%,$(MAKEOVERRIDES))
 # Don't allow CFLAGS/EXTRA_CFLAGS to clobber definitions in sub-make.
 MAKEOVERRIDES := $(filter-out CFLAGS=%,$(MAKEOVERRIDES))
 MAKEOVERRIDES := $(filter-out EXTRA_CFLAGS=%,$(MAKEOVERRIDES))
+
+EXTRA_CFLAGS += -I$(topdir)
 
 # library check: if source exist, use the source instead
 srcklib := 0

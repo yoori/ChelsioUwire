@@ -49,8 +49,11 @@
 #if defined(CONFIG_TCPV6_OFFLOAD)
 #include <net/transp_v6.h>
 #endif
-#include <asm/uaccess.h>
+
 #include <asm/ioctls.h>
+
+#include <chtcp_common/os_uaccess.h>
+
 #include "l2t.h"
 #include "defs.h"
 #include "t4_ddp.h"

@@ -147,6 +147,8 @@ EXTRA_CFLAGS += -I$(KSRC)/include
 EXTRA_CFLAGS += $(LIB_CFLAGS)
 EXTRA_CFLAGS += -I.
 EXTRA_CFLAGS += -I/usr/local/include/scst
+EXTRA_CFLAGS += $(COMMON_INCLUDES)
+EXTRA_CFLAGS += $(COMMON_FLAGS)
 
 ifneq ($(modulesymfile),)
   override symverfile = symverfile="$(topdir)/$(modulesymfile) \

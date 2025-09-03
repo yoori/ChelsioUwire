@@ -15,6 +15,7 @@ EXTRA_CFLAGS += -I$(KSRC)/include
 EXTRA_CFLAGS += -I.
 EXTRA_CFLAGS += -I$(srcdir)/cxgb4
 EXTRA_CFLAGS += -I$(srcdir)/cudbg_inc
+EXTRA_CFLAGS += $(COMMON_INCLUDES)
 
 CFILES  = cxgb4_main.c l2t.c clip_tbl.c cxgb4_ethtool.c cxgb4_cxgbtool.c cxgb4_filter.c cxgb4_debugfs.c t4_hw.c t4_linux_debugfs.c sge.c trace.c smt.c srq.c cxgb4_ptp.c cxgb4_mps.c
 

@@ -58,6 +58,8 @@ EXTRA_CFLAGS += -I$(KSRC)/include/generated/uapi
 EXTRA_CFLAGS += -I$(KSRC)/arch/x86/include/generated/uapi
 EXTRA_CFLAGS += $(cxgb4_inc)
 EXTRA_CFLAGS += -I.
+EXTRA_CFLAGS += $(COMMON_INCLUDES)
+EXTRA_CFLAGS += $(COMMON_FLAGS)
 
 ifneq ($(modulesymfile),)
   override symverfile = symverfile="$(topdir)/$(modulesymfile) \

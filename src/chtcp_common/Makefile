@@ -16,7 +16,7 @@ EXTRA_CFLAGS += -I.
 EXTRA_CFLAGS += -I$(srcdir)/cxgb4
 EXTRA_CFLAGS += -I$(srcdir)/cudbg_inc
 
-CFILES  = cxgb4_main.c l2t.c clip_tbl.c cxgb4_ethtool.c cxgb4_cxgbtool.c cxgb4_filter.c cxgb4_debugfs.c t4_hw.c t4_linux_debugfs.c sge.c trace.c smt.c srq.c cxgb4_ptp.c cxgb4_mps.c
+CFILES  = cxgb4_main.c l2t.c clip_tbl.c cxgb4_ethtool.c cxgb4_cxgbtool.c cxgb4_filter.c cxgb4_debugfs.c t4_hw.c t4_linux_debugfs.c sge.c trace.c smt.c srq.c cxgb4_ptp.c cxgb4_mps.c os_iov.c
 
 ifneq ($(disable_cudbg), 1)
   CFILES += cxgb4_cudbg.c fastlz_api.c fastlz.c cudbg_lib.c cudbg_wtp.c cudbg_flash_utils.c cudbg_common.c

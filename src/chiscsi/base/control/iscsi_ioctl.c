@@ -2,13 +2,19 @@
  * Linux ioctl interface (via a character device)
  */
 
+#include <linux/version.h>
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
+#include <linux/sched/signal.h>
+#else
 #include <linux/signal.h>
-#include <asm/uaccess.h>
-#ifdef CONFIG_COMPAT
-#include <asm/compat.h>
 #endif
+
 #include <linux/blkdev.h>
 #include <linux/time.h>
+
+#include <chtcp_common/os_uaccess.h>
+#include <chtcp_common/os_compat.h>
 #include <common/iscsi_control.h>
 #include <common/iscsi_lib_export.h>
 
@@ -47,20 +53,6 @@ static int iscsi_control_ioctl(struct inode *inode, struct file *file,
 #endif
 	return rv;
 }
-
-#ifndef CONFIG_COMPAT
-typedef u32		compat_uptr_t;
-/*
- * A pointer passed in from user mode. This should not
- * be used for syscall parameters, just declare them
- * as pointers because the syscall entry code will have
- * appropriately converted them already.
- */
-static inline void __user *compat_ptr(compat_uptr_t uptr)
-{
-	return (void __user *)(unsigned long)uptr;
-}
-#endif
 
 #ifdef HAVE_COMPAT_IOCTL
 static long compat_iscsi_control_ioctl(struct file *file, unsigned int cmd,
